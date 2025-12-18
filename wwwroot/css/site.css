@@ -1,0 +1,108 @@
+﻿html {
+    font-size: 14px;
+}
+
+@media (min-width: 768px) {
+    html {
+        font-size: 16px;
+    }
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f4f6f9; /* Màu nền tổng thể sáng nhẹ */
+    overflow-x: hidden; /* Ẩn thanh cuộn ngang */
+}
+
+/* --- LAYOUT STRUCTURE --- */
+.wrapper {
+    display: flex;
+    width: 100%;
+    align-items: stretch;
+}
+
+/* --- SIDEBAR (THANH DỌC BÊN TRÁI) --- */
+#sidebar {
+    min-width: 260px;
+    max-width: 260px;
+    background: #212529; /* Màu nền đen xám chuyên nghiệp */
+    color: #fff;
+    transition: all 0.3s;
+    min-height: 100vh;
+}
+
+    #sidebar .sidebar-header {
+        padding: 20px;
+        background: #1c1f23;
+        border-bottom: 1px solid #343a40;
+        display: flex;
+        align-items: center;
+    }
+
+    #sidebar ul.components {
+        padding: 15px 0;
+        border-bottom: 1px solid #343a40;
+    }
+
+    #sidebar ul li a {
+        padding: 12px 20px;
+        font-size: 1rem;
+        display: block;
+        color: #adb5bd; /* Màu chữ xám nhạt */
+        text-decoration: none;
+        transition: 0.3s;
+        border-left: 4px solid transparent; /* Viền ẩn */
+    }
+
+        #sidebar ul li a:hover {
+            color: #fff;
+            background: #343a40;
+            border-left: 4px solid #0d6efd; /* Viền xanh khi hover */
+        }
+
+    #sidebar ul li.active > a {
+        color: #fff;
+        background: #2c3034;
+        border-left: 4px solid #0d6efd; /* Viền xanh cho menu đang chọn */
+        font-weight: 500;
+    }
+
+    #sidebar ul li a i {
+        margin-right: 15px;
+        width: 20px;
+        text-align: center;
+        font-size: 1.1rem;
+    }
+
+.sidebar-heading {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    margin-top: 25px;
+    margin-bottom: 10px;
+    padding-left: 25px;
+    color: #6c757d;
+    font-weight: bold;
+}
+
+/* --- MAIN CONTENT (NỘI DUNG BÊN PHẢI) --- */
+#content {
+    width: 100%;
+    padding: 0;
+    min-height: 100vh;
+    transition: all 0.3s;
+    display: flex;
+    flex-direction: column;
+}
+
+.top-navbar {
+    background: #fff;
+    padding: 15px 30px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+    margin-bottom: 30px;
+}
+
+/* Ẩn footer mặc định */
+footer {
+    display: none;
+}

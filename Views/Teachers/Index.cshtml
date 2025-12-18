@@ -1,0 +1,130 @@
+﻿@using SIMS_Project.Helpers
+@model PaginatedList<SIMS_Project.Models.Teacher>
+
+@{
+    ViewData["Title"] = "Teacher Management";
+}
+
+<div class="container-fluid px-5 mt-5">
+
+    <!-- Header -->
+    <div class="d-flex justify-content-between align-items-center mb-5">
+        <div>
+            <h1 class="display-5 fw-bold text-dark mb-0">Teachers</h1>
+            <p class="text-muted lead">Manage faculty members and teaching assignments</p>
+        </div>
+        <div>
+            <a asp-action="Create" class="btn btn-primary btn-lg shadow-sm px-4 py-2">
+                <i class="bi bi-person-plus-fill me-2"></i>Add Teacher
+            </a>
+            <a asp-action="ImportCSV" class="btn btn-success btn-lg shadow-sm ms-2 px-4 py-2">
+                <i class="bi bi-file-earmark-spreadsheet-fill me-2"></i>Import CSV
+            </a>
+        </div>
+    </div>
+
+    <!-- Main Card -->
+    <div class="card border-0 shadow-lg rounded-4 overflow-hidden">
+        <div class="card-header bg-white p-4 border-bottom-0">
+            <div class="row g-3 align-items-center">
+                <div class="col-md-4">
+                    <div class="input-group">
+                        <span class="input-group-text bg-light border-0"><i class="bi bi-search text-muted"></i></span>
+                        <input type="text" class="form-control bg-light border-0" placeholder="Search teacher...">
+                    </div>
+                </div>
+                <div class="col-md-8 text-end text-muted small">
+                    Page <span class="fw-bold text-dark">@Model.PageIndex</span> of <span class="fw-bold text-dark">@Model.TotalPages</span>
+                </div>
+            </div>
+        </div>
+        <div class="card-body p-0">
+            <div class="table-responsive">
+                <table class="table table-hover align-middle mb-0">
+                    <thead class="bg-light">
+                        <tr class="text-uppercase text-muted small">
+                            <th class="py-4 ps-5 border-0">Teacher Name</th>
+                            <th class="py-4 border-0">Code</th>
+                            <th class="py-4 border-0">Email</th>
+                            <!-- Thêm cột Password -->
+                            <th class="py-4 border-0">Password</th>
+                            <th class="py-4 pe-5 text-end border-0">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @if (Model != null && Model.Any())
+                        {
+                            @foreach (var item in Model)
+                            {
+                                <tr>
+                                    <td class="ps-5 py-4">
+                                        <div class="d-flex align-items-center">
+                                            <div class="rounded-circle d-flex align-items-center justify-content-center me-3 text-white shadow-sm fw-bold fs-5"
+                                                 style="width: 48px; height: 48px; background: linear-gradient(135deg, #ffc107, #fd7e14);">
+                                                @(item.FullName?.Substring(0, 1).ToUpper() ?? "T")
+                                            </div>
+                                            <div>
+                                                <h6 class="mb-0 fw-bold text-dark">@item.FullName</h6>
+                                                <small class="text-muted">Faculty Member</small>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <span class="badge bg-light text-dark border font-monospace">@item.TeacherCode</span>
+                                    </td>
+                                    <td class="text-muted">@item.Email</td>
+
+                                    <!-- Cột Password ẩn -->
+                                    <td class="text-muted" style="letter-spacing: 2px;">********</td>
+
+                                    <td class="text-end pe-5">
+                                        <div class="btn-group shadow-sm">
+                                            <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-sm btn-white border" title="Edit">
+                                                <i class="bi bi-pencil-square text-warning"></i>
+                                            </a>
+                                            <a asp-action="Details" asp-route-id="@item.Id" class="btn btn-sm btn-white border" title="Details">
+                                                <i class="bi bi-info-circle text-info"></i>
+                                            </a>
+                                            <a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-sm btn-white border" title="Delete">
+                                                <i class="bi bi-trash text-danger"></i>
+                                            </a>
+                                        </div>
+                                    </td>
+                                </tr>
+                            }
+                        }
+                        else
+                        {
+                            <tr>
+                                <td colspan="5" class="text-center py-5 text-muted">
+                                    <i class="bi bi-person-video3 display-4 d-block mb-3"></i>
+                                    No teachers found. Click "Add Teacher" to create one.
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- Phân trang -->
+    <div class="d-flex justify-content-between align-items-center mt-4 mb-5">
+        <div class="text-muted small">
+            Showing data page @Model.PageIndex
+        </div>
+        <div>
+            <a asp-action="Index"
+               asp-route-pageNumber="@(Model.PageIndex - 1)"
+               class="btn btn-outline-primary shadow-sm @(!Model.HasPreviousPage ? "disabled" : "")">
+                <i class="bi bi-chevron-left"></i> Previous
+            </a>
+
+            <a asp-action="Index"
+               asp-route-pageNumber="@(Model.PageIndex + 1)"
+               class="btn btn-outline-primary shadow-sm ms-2 @(!Model.HasNextPage ? "disabled" : "")">
+                Next <i class="bi bi-chevron-right"></i>
+            </a>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,49 @@
+﻿@model SIMS_Project.Models.Class
+
+@{
+    ViewData["Title"] = "Class Details";
+}
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card shadow border-0 text-center rounded-4">
+                <div class="card-header bg-white border-0 pt-5">
+                    <div class="mb-3 text-success">
+                        <i class="bi bi-easel2-fill display-1" style="color: #20c997;"></i>
+                    </div>
+                    <h2 class="fw-bold">@Model.ClassName</h2>
+                    <span class="badge bg-light text-dark border mt-2">ID: #@Model.Id</span>
+                </div>
+                <div class="card-body py-4">
+                    <div class="row g-3">
+                        <div class="col-6 text-end"><span class="text-muted">Course:</span></div>
+                        <div class="col-6 text-start fw-bold text-primary">@Model.Course?.Title</div>
+
+                        <div class="col-6 text-end"><span class="text-muted">Instructor:</span></div>
+                        <div class="col-6 text-start fw-bold">@Model.Teacher?.FullName</div>
+
+                        <div class="col-6 text-end"><span class="text-muted">Capacity:</span></div>
+                        <div class="col-6 text-start">@Model.MaxCapacity Students</div>
+
+                        <div class="col-6 text-end"><span class="text-muted">Status:</span></div>
+                        <div class="col-6 text-start">
+                            @if (Model.Status == SIMS_Project.Models.ClassStatus.Open)
+                            {
+                                <span class="badge bg-success">Open</span>
+                            }
+                            else
+                            {
+                                <span class="badge bg-secondary">Closed</span>
+                            }
+                        </div>
+                    </div>
+                </div>
+                <div class="card-footer bg-white border-0 pb-5">
+                    <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-warning me-2 px-4">Edit</a>
+                    <a asp-action="Index" class="btn btn-outline-secondary px-4">Back</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,74 @@
+﻿@model SIMS_Project.Models.Course
+
+@{
+    ViewData["Title"] = "Create Course";
+}
+
+<div class="container mt-5">
+    <nav aria-label="breadcrumb" class="mb-4">
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a asp-action="Index">Courses</a></li>
+            <li class="breadcrumb-item active">Create</li>
+        </ol>
+    </nav>
+
+    <div class="row justify-content-center">
+        <div class="col-md-8 col-lg-6">
+            <div class="card shadow-lg border-0 rounded-lg">
+                <div class="card-header bg-primary text-white text-center py-4 rounded-top">
+                    <h3 class="fw-light my-1"><i class="bi bi-journal-plus me-2"></i>New Course</h3>
+                    <small class="text-white-50">Enter course details below</small>
+                </div>
+                @if (ViewBag.ErrorList != null)
+                {
+                    <div class="alert alert-danger">
+                        <h5><i class="bi bi-exclamation-triangle-fill me-2"></i>Có lỗi xảy ra:</h5>
+                        <ul>
+                            @foreach (var error in ViewBag.ErrorList)
+                            {
+                                <li>@error</li>
+                            }
+                        </ul>
+                    </div>
+                }
+                <div class="card-body p-5">
+                    <form asp-action="Create">
+                        <!-- IMPORTANT :  CHANGE ALL TO SHOW ERROR -->
+                        <div asp-validation-summary="All" class="text-danger mb-3 border p-2 rounded bg-light" style="display:none:empty;"></div>
+
+                        <!-- Title Input -->
+                        <div class="form-floating mb-3">
+                            <input asp-for="Title" class="form-control" placeholder="Course Title" />
+                            <label asp-for="Title"><i class="bi bi-type me-1"></i>Course Title</label>
+                            <span asp-validation-for="Title" class="text-danger small"></span>
+                        </div>
+
+                        <!-- Credits & Teacher Row -->
+                        <div class="row mb-3">
+                            <div class="col-md-6">
+                                <div class="form-floating mb-3 mb-md-0">
+                                    <input asp-for="Credits" class="form-control" placeholder="Credits" type="number" min="1" max="10" />
+                                    <label asp-for="Credits"><i class="bi bi-123 me-1"></i>Credits</label>
+                                    <span asp-validation-for="Credits" class="text-danger small"></span>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-floating">
+                                    <select asp-for="TeacherId" class="form-select" asp-items="ViewBag.TeacherId">
+                                        <option value="">-- Select Instructor --</option>
+                                    </select>
+                                    <label asp-for="TeacherId"><i class="bi bi-person-video3 me-1"></i>Instructor</label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="d-flex justify-content-between mt-4 align-items-center">
+                            <a asp-action="Index" class="text-decoration-none text-secondary"><i class="bi bi-arrow-left me-1"></i>Back to List</a>
+                            <button type="submit" class="btn btn-primary px-4 shadow-sm"><i class="bi bi-save me-1"></i> Create Course</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

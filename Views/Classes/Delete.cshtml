@@ -1,0 +1,31 @@
+﻿@model SIMS_Project.Models.Class
+
+@{
+    ViewData["Title"] = "Delete Class";
+}
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card shadow border-danger rounded-4">
+                <div class="card-header bg-danger text-white text-center py-4">
+                    <h4 class="mb-0"><i class="bi bi-exclamation-triangle-fill me-2"></i>Delete Class?</h4>
+                </div>
+                <div class="card-body text-center p-5">
+                    <p class="lead">You are about to permanently delete:</p>
+                    <h3 class="fw-bold text-danger mb-4">@Model.ClassName</h3>
+
+                    <div class="alert alert-light border small">
+                        <strong>Note:</strong> This will also remove all student enrollments associated with this class.
+                    </div>
+
+                    <form asp-action="Delete">
+                        <input type="hidden" asp-for="Id" />
+                        <a asp-action="Index" class="btn btn-secondary me-2 px-4">Cancel</a>
+                        <button type="submit" class="btn btn-danger px-4">Yes, Delete</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

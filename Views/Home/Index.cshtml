@@ -1,0 +1,177 @@
+﻿@model SIMS_Project.ViewModels.DashboardViewModel
+
+@{
+    ViewData["Title"] = "Dashboard";
+}
+
+<div class="container-fluid px-4 mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h1 class="display-6 fw-bold text-dark">Dashboard</h1>
+            <p class="text-muted">Welcome back, <strong>@User.Identity?.Name</strong>!</p>
+        </div>
+        <div class="text-muted small">
+            <i class="bi bi-clock me-1"></i> @DateTime.Now.ToString("dddd, dd MMMM yyyy")
+        </div>
+    </div>
+
+    @* --- ADMIN SECTION --- *@
+    @if (User.IsInRole("Admin"))
+    {
+        <div class="row g-4 mb-5">
+            <div class="col-xl-3 col-md-6">
+                <div class="card bg-primary text-white h-100 shadow-sm border-0 rounded-4">
+                    <div class="card-body">
+                        <p class="text-white-50 mb-1 text-uppercase small fw-bold">Total Students</p>
+                        <h2 class="display-5 fw-bold mb-0">@Model.TotalStudents</h2>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xl-3 col-md-6">
+                <div class="card bg-warning text-dark h-100 shadow-sm border-0 rounded-4">
+                    <div class="card-body">
+                        <p class="text-black-50 mb-1 text-uppercase small fw-bold">Total Teachers</p>
+                        <h2 class="display-5 fw-bold mb-0">@Model.TotalTeachers</h2>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xl-3 col-md-6">
+                <div class="card text-white h-100 shadow-sm border-0 rounded-4" style="background-color: #6610f2;">
+                    <div class="card-body">
+                        <p class="text-white-50 mb-1 text-uppercase small fw-bold">Courses</p>
+                        <h2 class="display-5 fw-bold mb-0">@Model.TotalCourses</h2>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xl-3 col-md-6">
+                <div class="card text-white h-100 shadow-sm border-0 rounded-4" style="background-color: #20c997;">
+                    <div class="card-body">
+                        <p class="text-white-50 mb-1 text-uppercase small fw-bold">Active Classes</p>
+                        <h2 class="display-5 fw-bold mb-0">@Model.OpenClasses <span class="fs-6 opacity-50 fw-normal">/ @Model.TotalClasses</span></h2>
+                    </div>
+                </div>
+            </div>
+        </div>
+    }
+
+    @* --- STUDENT SECTION --- *@
+    @if (User.IsInRole("Student"))
+    {
+        <div class="row g-4 mb-5">
+            <div class="col-md-6">
+                <div class="card border-0 shadow-sm rounded-4 overflow-hidden text-white" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
+                    <div class="card-body p-5">
+                        <div class="d-flex justify-content-between align-items-center">
+                            <div>
+                                <h6 class="text-uppercase mb-2 opacity-75 small fw-bold">Total Registered</h6>
+                                <h1 class="display-3 fw-bold mb-0">@Model.StudentRegistered</h1>
+                                <small class="opacity-75">Courses currently enrolled</small>
+                            </div>
+                            <div class="bg-white bg-opacity-25 rounded-circle p-4">
+                                <i class="bi bi-journal-bookmark-fill display-4"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card-footer bg-black bg-opacity-10 border-0 text-end">
+                        <a asp-controller="Students" asp-action="MyProfile" class="text-white text-decoration-none small">View Academic Record <i class="bi bi-arrow-right ms-1"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="card border-0 shadow-sm rounded-4 overflow-hidden text-white" style="background: linear-gradient(135deg, #2af598 0%, #009efd 100%);">
+                    <div class="card-body p-5">
+                        <div class="d-flex justify-content-between align-items-center">
+                            <div>
+                                <h6 class="text-uppercase mb-2 opacity-75 small fw-bold">Completed Courses</h6>
+                                <h1 class="display-3 fw-bold mb-0">@Model.StudentCompleted</h1>
+                                <small class="opacity-75">Courses with final grades</small>
+                            </div>
+                            <div class="bg-white bg-opacity-25 rounded-circle p-4">
+                                <i class="bi bi-trophy-fill display-4"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card-footer bg-black bg-opacity-10 border-0 text-end">
+                        <a asp-controller="Enrollments" asp-action="Index" class="text-white text-decoration-none small">Register More <i class="bi bi-plus-circle ms-1"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    }
+
+    @* --- TEACHER SECTION (MỚI) --- *@
+    @if (User.IsInRole("Teacher"))
+    {
+        <div class="row g-4 mb-5">
+            <!-- Thẻ 1: Lớp đang dạy -->
+            <div class="col-md-4">
+                <div class="card bg-warning text-dark h-100 shadow-sm border-0 rounded-4">
+                    <div class="card-body p-4">
+                        <div class="d-flex justify-content-between align-items-center">
+                            <div>
+                                <h6 class="text-uppercase mb-1 opacity-75 small fw-bold">My Classes</h6>
+                                <h2 class="display-4 fw-bold mb-0">@Model.TeacherClasses</h2>
+                            </div>
+                            <div class="bg-white bg-opacity-25 rounded-circle p-3">
+                                <i class="bi bi-easel2-fill fs-2"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card-footer bg-white bg-opacity-25 border-0">
+                        <a asp-controller="Teachers" asp-action="MyClasses" class="text-dark text-decoration-none small">View Schedule <i class="bi bi-arrow-right ms-1"></i></a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Thẻ 2: Tổng sinh viên -->
+            <div class="col-md-4">
+                <div class="card text-white h-100 shadow-sm border-0 rounded-4" style="background-color: #20c997;">
+                    <div class="card-body p-4">
+                        <div class="d-flex justify-content-between align-items-center">
+                            <div>
+                                <h6 class="text-uppercase mb-1 opacity-75 small fw-bold">Total Students</h6>
+                                <h2 class="display-4 fw-bold mb-0">@Model.TeacherStudents</h2>
+                            </div>
+                            <div class="bg-white bg-opacity-25 rounded-circle p-3">
+                                <i class="bi bi-people-fill fs-2"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Thẻ 3: Cần chấm điểm (Quan trọng) -->
+            <div class="col-md-4">
+                <div class="card bg-danger text-white h-100 shadow-sm border-0 rounded-4">
+                    <div class="card-body p-4">
+                        <div class="d-flex justify-content-between align-items-center">
+                            <div>
+                                <h6 class="text-uppercase mb-1 opacity-75 small fw-bold">Pending Grades</h6>
+                                <h2 class="display-4 fw-bold mb-0">@Model.TeacherPendingGrades</h2>
+                                <small class="opacity-75">Students waiting for grades</small>
+                            </div>
+                            <div class="bg-white bg-opacity-25 rounded-circle p-3">
+                                <i class="bi bi-pencil-square fs-2"></i>
+                            </div>
+                        </div>
+                    </div>
+                    @if (Model.TeacherPendingGrades > 0)
+                    {
+                        <div class="card-footer bg-white bg-opacity-25 border-0">
+                            <a asp-controller="Teachers" asp-action="MyClasses" class="text-white text-decoration-none small">Grade Now <i class="bi bi-arrow-right ms-1"></i></a>
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+    }
+
+    <!-- Welcome Section (Chung) -->
+    <div class="card shadow-sm border-0 rounded-4 bg-light text-center p-5">
+        <div class="mb-3">
+            <i class="bi bi-building display-1 text-muted opacity-25"></i>
+        </div>
+        <h3 class="fw-light">Welcome to <span class="fw-bold text-primary">SIMS</span> Management System</h3>
+        <p class="text-muted">Academic Year 2025-2026</p>
+    </div>
+</div>

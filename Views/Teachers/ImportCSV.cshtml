@@ -1,0 +1,61 @@
+﻿@model SIMS_Project.ViewModels.UploadFileViewModel
+
+@{
+    ViewData["Title"] = "Import Teachers";
+}
+
+<div class="container mt-5">
+    <nav aria-label="breadcrumb" class="mb-4">
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a asp-action="Index">Teachers</a></li>
+            <li class="breadcrumb-item active" aria-current="page">Import CSV</li>
+        </ol>
+    </nav>
+
+    <div class="row justify-content-center">
+        <div class="col-md-8 col-lg-6">
+            <div class="card shadow-lg border-0 rounded-lg">
+                <div class="card-header bg-success text-white text-center py-4 rounded-top">
+                    <h3 class="fw-light my-1"><i class="bi bi-file-earmark-spreadsheet me-2"></i>Import Teachers</h3>
+                    <small class="text-white-50">Upload CSV to add teachers in bulk</small>
+                </div>
+                <div class="card-body p-5">
+
+                    <!-- CẬP NHẬT HƯỚNG DẪN 4 CỘT -->
+                    <div class="alert alert-info border-0 shadow-sm mb-4">
+                        <h6 class="alert-heading fw-bold"><i class="bi bi-info-circle me-1"></i>Instructions:</h6>
+                        <p class="mb-1 small">Please ensure your CSV file has exactly <strong>4 columns</strong> in this order:</p>
+                        <!-- Làm nổi bật cột Password -->
+                        <code class="d-block mt-2 bg-light p-2 rounded text-dark border">
+                            FullName, TeacherCode, Email, <span class="text-primary fw-bold">Password</span>
+                        </code>
+                        <p class="mb-0 mt-2 small text-muted">
+                            Example: <i>Nguyen Van Thay, GV001, thay@test.com, <span class="text-primary">Pass123!</span></i>
+                        </p>
+                    </div>
+
+                    <form asp-action="ImportCSV" enctype="multipart/form-data" method="post">
+                        <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+                        <div class="mb-4">
+                            <label asp-for="File" class="form-label fw-bold">Select CSV File</label>
+                            <input asp-for="File" type="file" class="form-control form-control-lg" accept=".csv" />
+                            <span asp-validation-for="File" class="text-danger small"></span>
+                        </div>
+
+                        <div class="d-flex align-items-center justify-content-between mt-4">
+                            <a asp-action="Index" class="btn btn-outline-secondary"><i class="bi bi-arrow-left me-1"></i>Back</a>
+                            <button type="submit" class="btn btn-success px-4 shadow-sm"><i class="bi bi-cloud-upload me-1"></i>Upload</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

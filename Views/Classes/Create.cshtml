@@ -1,0 +1,77 @@
+﻿@model SIMS_Project.Models.Class
+
+@{
+    ViewData["Title"] = "Create Class";
+}
+
+<div class="container mt-5">
+    <nav aria-label="breadcrumb" class="mb-4">
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a asp-action="Index">Classes</a></li>
+            <li class="breadcrumb-item active">New Class</li>
+        </ol>
+    </nav>
+
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card shadow-lg border-0 rounded-4">
+                <div class="card-header text-white text-center py-4" style="background-color: #20c997;">
+                    <h3 class="fw-light my-1"><i class="bi bi-calendar-plus me-2"></i>Schedule New Class</h3>
+                </div>
+                <div class="card-body p-5">
+                    <form asp-action="Create">
+                        <div asp-validation-summary="ModelOnly" class="alert alert-danger mb-3"></div>
+
+                        <!-- Class Name -->
+                        <div class="form-floating mb-4">
+                            <input asp-for="ClassName" class="form-control" placeholder="Class Name" />
+                            <label asp-for="ClassName">Class Name (e.g., C# Morning)</label>
+                            <span asp-validation-for="ClassName" class="text-danger small"></span>
+                        </div>
+
+                        <!-- Dropdowns Row -->
+                        <div class="row mb-4">
+                            <div class="col-md-6">
+                                <div class="form-floating">
+                                    <select asp-for="CourseId" class="form-select" asp-items="ViewBag.CourseId"></select>
+                                    <label asp-for="CourseId">Select Course</label>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-floating">
+                                    <select asp-for="TeacherId" class="form-select" asp-items="ViewBag.TeacherId"></select>
+                                    <label asp-for="TeacherId">Select Instructor</label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Capacity & Status -->
+                        <div class="row mb-4">
+                            <div class="col-md-6">
+                                <div class="form-floating">
+                                    <input asp-for="MaxCapacity" class="form-control" placeholder="Max" type="number" min="1" max="200" />
+                                    <label asp-for="MaxCapacity">Max Capacity</label>
+                                    <span asp-validation-for="MaxCapacity" class="text-danger small"></span>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-floating">
+                                    <select asp-for="Status" class="form-select">
+                                        <option value="1">Open</option>
+                                        <option value="0">Closed</option>
+                                    </select>
+                                    <label asp-for="Status">Initial Status</label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="d-flex justify-content-between mt-5">
+                            <a asp-action="Index" class="btn btn-outline-secondary px-4">Cancel</a>
+                            <button type="submit" class="btn text-white px-5 shadow-sm" style="background-color: #20c997;">Create Class</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

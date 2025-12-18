@@ -1,0 +1,64 @@
+﻿@model SIMS_Project.Models.Teacher
+
+@{
+    ViewData["Title"] = "Delete Teacher";
+}
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card shadow-lg border-danger rounded-4 overflow-hidden">
+
+                <!-- Header Cảnh báo -->
+                <div class="card-header bg-danger text-white text-center py-4">
+                    <div class="mb-2">
+                        <i class="bi bi-exclamation-triangle-fill display-1"></i>
+                    </div>
+                    <h3 class="fw-bold mb-0">Delete Teacher?</h3>
+                    <p class="mb-0 opacity-75">Are you sure you want to remove this faculty member?</p>
+                </div>
+
+                <div class="card-body p-5 text-center">
+
+                    <!-- Avatar & Tên -->
+                    <div class="mb-4">
+                        <div class="bg-light text-danger rounded-circle d-inline-flex justify-content-center align-items-center shadow-sm border border-2 border-danger"
+                             style="width: 80px; height: 80px; font-size: 2.5rem; font-weight: bold;">
+                            @(Model.FullName?.Substring(0, 1).ToUpper() ?? "T")
+                        </div>
+                        <h4 class="mt-3 fw-bold text-dark">@Model.FullName</h4>
+                        <span class="badge bg-light text-dark border">@Model.TeacherCode</span>
+                    </div>
+
+                    <!-- Thông tin chi tiết -->
+                    <div class="alert alert-light border text-start">
+                        <div class="d-flex justify-content-between mb-2">
+                            <span class="text-muted small fw-bold">EMAIL</span>
+                            <span class="text-dark">@Model.Email</span>
+                        </div>
+                        <div class="d-flex justify-content-between">
+                            <span class="text-muted small fw-bold">ID</span>
+                            <span class="text-dark font-monospace">#@Model.Id</span>
+                        </div>
+                    </div>
+
+                    <p class="text-danger small fst-italic mt-3">
+                        <i class="bi bi-info-circle me-1"></i>
+                        Warning: This action cannot be undone. Any classes assigned to this teacher will become unassigned.
+                    </p>
+
+                    <!-- Nút hành động -->
+                    <form asp-action="Delete" class="mt-4 d-flex gap-3 justify-content-center">
+                        <input type="hidden" asp-for="Id" />
+                        <a asp-action="Index" class="btn btn-outline-secondary px-4">
+                            Cancel
+                        </a>
+                        <button type="submit" class="btn btn-danger px-4 shadow-sm">
+                            <i class="bi bi-trash-fill me-1"></i> Yes, Delete
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
